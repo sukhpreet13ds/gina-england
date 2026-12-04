@@ -1,0 +1,770 @@
+/* EXTRA EXTRA LARGE DESKTOPS */
+@media (max-width: 1800px) {
+
+    .navbar-inner,
+    .hero-container,
+    .gallery-header-container,
+    .sessions-container,
+    .experience-container,
+    .meet-container,
+    .cta-testimonials-container,
+    .footer-top-inner,
+    .footer-bottom-inner {
+        max-width: 1360px;
+    }
+}
+
+/* EXTRA LARGE DESKTOPS */
+@media (min-width: 1440px) and (max-width: 1799px) {
+    .hero-title {
+        font-size: 58px;
+    }
+}
+
+/* LARGE DESKTOPS */
+@media (min-width: 1200px) and (max-width: 1439px) {
+    .navbar-inner {
+        padding: 16px 36px;
+    }
+
+    .hero-section {
+        padding: 32px 36px 64px;
+    }
+
+    .hero-left {
+        padding-left: 16px;
+    }
+
+    .hero-title {
+        font-size: 50px;
+    }
+
+    .gallery-header-container {
+        padding: 0 36px;
+    }
+
+    .gallery-title {
+        font-size: 46px;
+    }
+
+    .sessions-section {
+        padding: 64px 36px 80px;
+    }
+
+    .experience-section {
+        padding: 0 36px;
+    }
+
+    .experience-container {
+        gap: 44px;
+    }
+
+    .experience-right {
+        padding: 76px 0;
+    }
+
+    .meet-section {
+        padding: 76px 36px;
+    }
+
+    .meet-container {
+        gap: 40px;
+    }
+
+    .cta-testimonials-section {
+        padding: 84px 36px 92px;
+    }
+
+    .footer-top-bar {
+        padding: 16px 36px;
+    }
+
+    .footer-bottom-bar {
+        padding: 26px 36px 32px;
+    }
+}
+
+/* 2. MINI DESKTOPS & LANDSCAPE TABLETS (Together) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .navbar-inner {
+        padding: 16px 28px;
+    }
+
+    .navbar-links {
+        gap: 36px;
+    }
+
+    .hero-section {
+        padding: 28px 28px 56px;
+    }
+
+    .hero-container {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 32px;
+    }
+
+    .hero-left {
+        padding-left: 0;
+    }
+
+    .hero-title {
+        font-size: 44px;
+    }
+
+    .hero-subtitle {
+        margin-top: 32px;
+        font-size: 32px;
+    }
+
+    .gallery-header-container {
+        padding: 0 28px;
+        grid-template-columns: 0.45fr 1.55fr;
+    }
+
+    .gallery-title {
+        font-size: 42px;
+    }
+
+    .marquee-col--tall {
+        width: 225px;
+    }
+
+    .marquee-col--stack {
+        width: 280px;
+    }
+
+    .marquee-col--wide {
+        width: 315px;
+    }
+
+    .sessions-section {
+        padding: 56px 28px 72px;
+    }
+
+    .sessions-header {
+        grid-template-columns: 0.35fr 1.65fr;
+    }
+
+    .sessions-heading {
+        font-size: 46px;
+    }
+
+    .accordion-title {
+        font-size: 28px;
+    }
+
+    .experience-section {
+        padding: 0 28px;
+    }
+
+    .experience-container {
+        gap: 36px;
+    }
+
+    .experience-loop-viewport {
+        min-height: 540px;
+        max-width: 420px;
+        padding: 0 28px;
+    }
+
+    .experience-loop-track {
+        left: 28px;
+        right: 28px;
+    }
+
+    .experience-right {
+        padding: 64px 0;
+    }
+
+    .experience-heading {
+        font-size: 44px;
+    }
+
+    .meet-section {
+        padding: 68px 28px;
+    }
+
+    .meet-container {
+        gap: 32px;
+    }
+
+    .meet-quote-text {
+        font-size: 24px;
+    }
+
+    .meet-bio-heading {
+        font-size: 28px;
+    }
+
+    .cta-testimonials-section {
+        padding: 76px 28px 84px;
+    }
+
+    .cta-heading {
+        font-size: 48px;
+    }
+
+    .testimonials-grid {
+        gap: 20px;
+    }
+
+    .footer-top-bar {
+        padding: 14px 28px;
+    }
+
+    .footer-bottom-bar {
+        padding: 24px 28px 30px;
+    }
+}
+
+/* 3. PORTRAIT TABLETS (Separate) */
+@media (min-width: 577px) and (max-width: 991px) {
+    .navbar-inner {
+        padding: 16px 28px;
+    }
+
+    .navbar-logo-img {
+        width: 185px;
+    }
+
+    .navbar-links,
+    .navbar-cta {
+        display: none;
+    }
+
+    .navbar-burger {
+        display: inline-flex;
+    }
+
+    .hero-section {
+        padding: 28px 28px 52px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .hero-left {
+        padding-left: 0;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .hero-subtitle {
+        margin-top: 32px;
+        font-size: 34px;
+    }
+
+    .gallery-section {
+        padding: 24px 0 64px;
+    }
+
+    .gallery-header-container {
+        padding: 0 28px;
+        grid-template-columns: 1fr;
+        margin-bottom: 40px;
+    }
+
+    .gallery-header-spacer {
+        display: none;
+    }
+
+    .gallery-title {
+        font-size: 42px;
+    }
+
+    .marquee-col--tall {
+        width: 210px;
+    }
+
+    .marquee-col--stack {
+        width: 260px;
+    }
+
+    .marquee-col--wide {
+        width: 290px;
+    }
+
+    .sessions-section {
+        padding: 52px 28px 68px;
+    }
+
+    .sessions-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 36px;
+    }
+
+    .sessions-heading {
+        font-size: 42px;
+    }
+
+    .accordion-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .accordion-cta {
+        padding-left: 48px;
+        padding-top: 0;
+    }
+
+    .accordion-images-scroll {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .accordion-images-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .accordion-image-frame {
+        flex: 0 0 190px;
+        scroll-snap-align: start;
+    }
+
+    .experience-section {
+        padding: 56px 28px 68px;
+        overflow: hidden;
+    }
+
+    .experience-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .experience-left {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .experience-loop-viewport {
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 18px 0;
+    }
+
+    .experience-loop-track {
+        position: static;
+        flex-direction: row;
+        width: max-content;
+        animation: experienceScrollLeft 26s linear infinite;
+    }
+
+    .experience-loop-set {
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+        padding-bottom: 0;
+        padding-right: 18px;
+    }
+
+    .experience-card {
+        width: 210px;
+        flex-shrink: 0;
+        margin-bottom: 0;
+        transform: rotate(var(--card-tilt, 0deg));
+    }
+
+    .experience-right {
+        padding: 0;
+    }
+
+    .experience-heading {
+        font-size: 42px;
+    }
+
+    .meet-section {
+        padding: 60px 28px;
+    }
+
+    .meet-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .meet-quote-col {
+        padding: 0;
+    }
+
+    .cta-testimonials-section {
+        padding: 68px 28px 76px;
+    }
+
+    .cta-header {
+        margin-bottom: 48px;
+    }
+
+    .cta-heading {
+        font-size: 44px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-top-bar {
+        padding: 14px 28px;
+    }
+
+    .footer-bottom-bar {
+        padding: 24px 28px 30px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+/* 4. MOBILE (Separate) */
+@media (max-width: 576px) {
+    .navbar-inner {
+        padding: 14px 20px;
+    }
+
+    .navbar-logo-img {
+        width: 160px;
+    }
+
+    .navbar-links,
+    .navbar-cta {
+        display: none;
+    }
+
+    .navbar-burger {
+        display: inline-flex;
+    }
+
+    .mobile-menu-backdrop {
+        padding: 12px;
+    }
+
+    .mobile-menu-panel {
+        padding: 56px 24px 0;
+        border-radius: 10px;
+    }
+
+    .mobile-menu-link {
+        font-size: 46px;
+    }
+
+    .hero-section {
+        padding: 20px 20px 44px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .hero-left {
+        padding-left: 0;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .hero-location {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    .hero-subtitle {
+        margin-top: 32px;
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-image-badge {
+        left: 12px;
+        bottom: 12px;
+        font-size: 9px;
+        padding: 6px 10px;
+    }
+
+    .hero-image-vertical-text {
+        right: 8px;
+        bottom: 12px;
+        font-size: 8px;
+    }
+
+    .gallery-section {
+        padding: 16px 0 56px;
+    }
+
+    .gallery-header-container {
+        padding: 0 20px;
+        grid-template-columns: 1fr;
+        margin-bottom: 32px;
+    }
+
+    .gallery-header-spacer {
+        display: none;
+    }
+
+    .gallery-title {
+        font-size: 34px;
+    }
+
+    .gallery-description {
+        margin-top: 18px;
+    }
+
+    .marquee-track,
+    .marquee-set {
+        gap: 4px;
+    }
+
+    .marquee-col--tall {
+        width: 180px;
+    }
+
+    .marquee-col--stack {
+        width: 220px;
+        gap: 4px;
+    }
+
+    .marquee-col--wide {
+        width: 250px;
+    }
+
+    .sessions-section {
+        padding: 44px 20px 56px;
+    }
+
+    .sessions-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .sessions-heading {
+        font-size: 34px;
+    }
+
+    .accordion-item {
+        padding: 22px 0;
+    }
+
+    .accordion-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .accordion-trigger {
+        gap: 14px;
+    }
+
+    .accordion-indicator {
+        width: 20px;
+        height: 28px;
+    }
+
+    .accordion-title {
+        font-size: 24px;
+    }
+
+    .accordion-subtitle {
+        font-size: 16px;
+    }
+
+    .accordion-cta {
+        padding-left: 34px;
+        padding-top: 0;
+        font-size: 11px;
+    }
+
+    .accordion-body {
+        padding-left: 34px;
+    }
+
+    .accordion-images-scroll {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        padding-bottom: 4px;
+    }
+
+    .accordion-images-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .accordion-image-frame {
+        flex: 0 0 175px;
+        scroll-snap-align: start;
+    }
+
+    .experience-section {
+        padding: 44px 20px 60px;
+        overflow: hidden;
+    }
+
+    .experience-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .experience-left {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .experience-loop-viewport {
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 16px 0;
+    }
+
+    .experience-loop-track {
+        position: static;
+        flex-direction: row;
+        width: max-content;
+        animation: experienceScrollLeft 24s linear infinite;
+    }
+
+    .experience-loop-set {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 0;
+        padding-right: 14px;
+    }
+
+    .experience-card {
+        width: 165px;
+        flex-shrink: 0;
+        border-width: 3px;
+        margin-bottom: 0;
+        transform: rotate(var(--card-tilt, 0deg));
+    }
+
+    .experience-right {
+        padding: 0;
+    }
+
+    .experience-heading {
+        font-size: 34px;
+    }
+
+    .experience-step {
+        gap: 16px;
+        padding: 18px 0;
+    }
+
+    .meet-section {
+        padding: 48px 20px;
+    }
+
+    .meet-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .meet-quote-col {
+        padding: 0;
+    }
+
+    .meet-quote-text {
+        font-size: 20px;
+    }
+
+    .meet-bio-heading {
+        font-size: 28px;
+    }
+
+    .cta-testimonials-section {
+        padding: 56px 20px 64px;
+    }
+
+    .cta-header {
+        margin-bottom: 40px;
+    }
+
+    .cta-heading {
+        font-size: 36px;
+    }
+
+    .cta-button {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    .testimonials-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 16px;
+        padding-bottom: 4px;
+    }
+
+    .testimonials-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .testimonial-card {
+        flex: 0 0 85%;
+        scroll-snap-align: start;
+        padding: 24px 20px;
+    }
+
+    .footer-top-bar {
+        padding: 14px 20px;
+    }
+
+    .footer-top-inner {
+        font-size: 10px;
+        gap: 8px;
+    }
+
+    .footer-bottom-bar {
+        padding: 24px 20px 32px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .footer-logo-img {
+        width: 170px;
+    }
+
+    .hero-cta {
+        font-size: 15px;
+    }
+
+    .gallery-description,.meet-bio-text, .testimonial-quote {
+        font-size: 16px;
+    }
+
+    .experience-intro, .testimonial-name {
+        font-size: 18px;
+    }
+
+    .experience-step-title {
+        font-size: 20px;
+    }
+
+    .meet-quote-author, .testimonial-role {
+        font-size: 14px;
+    }
+}
