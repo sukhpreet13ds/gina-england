@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiMinus } from "react-icons/fi";
-import { GoDotFill } from "react-icons/go";
+import { FiMinus, FiPlus } from "react-icons/fi";
 
 /**
  * Easy-to-update image imports/paths for each session type.
@@ -70,8 +69,17 @@ export default function SessionsAccordion() {
     signature: true,
     team: true,
   });
+  const [touchedItems, setTouchedItems] = useState({
+    classic: false,
+    signature: false,
+    team: false,
+  });
 
   const toggleItem = (id) => {
+    setTouchedItems((prev) => ({
+      ...prev,
+      [id]: true,
+    }));
     setOpenItems((prev) => ({
       ...prev,
       [id]: !prev[id],
@@ -93,6 +101,7 @@ export default function SessionsAccordion() {
         <div className="sessions-list">
           {SESSIONS_DATA.map((session) => {
             const isOpen = Boolean(openItems[session.id]);
+            const isTouched = Boolean(touchedItems[session.id]);
 
             return (
               <div
@@ -109,11 +118,13 @@ export default function SessionsAccordion() {
                     aria-controls={`session-panel-${session.id}`}
                   >
                     <span className="accordion-indicator" aria-hidden="true">
-                      {isOpen ? (
-                        <FiMinus className="accordion-icon-minus" />
-                      ) : (
-                        <GoDotFill className="accordion-icon-dot" />
-                      )}
+                      {isTouched ? (
+                        isOpen ? (
+                          <FiMinus className="accordion-icon-minus" />
+                        ) : (
+                          <FiPlus className="accordion-icon-plus" />
+                        )
+                      ) : null}
                     </span>
 
                     <span className="accordion-title-group">

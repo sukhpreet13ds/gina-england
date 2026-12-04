@@ -259,7 +259,7 @@
     }
 
     .gallery-section {
-        padding: 24px 0 64px;
+        padding: 24px 0 0px;
     }
 
     .gallery-header-container {
@@ -501,7 +501,7 @@
     }
 
     .gallery-section {
-        padding: 16px 0 56px;
+        padding: 16px 0 0px;
     }
 
     .gallery-header-container {
@@ -597,6 +597,8 @@
         scrollbar-width: none;
         gap: 12px;
         padding-bottom: 4px;
+        margin-right: -20px;
+        padding-right: 20px;
     }
 
     .accordion-images-scroll::-webkit-scrollbar {
@@ -604,7 +606,7 @@
     }
 
     .accordion-image-frame {
-        flex: 0 0 175px;
+        flex: 0 0 43%;
         scroll-snap-align: start;
     }
 
