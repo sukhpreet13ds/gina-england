@@ -11,6 +11,7 @@ export default function ScrollRevealInit() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.removeAttribute("data-animate");
             entry.target.classList.add("animate__animated", "animate__fadeInUp");
             observer.unobserve(entry.target);
           }
