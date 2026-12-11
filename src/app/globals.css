@@ -425,12 +425,13 @@ button {
 }
 
 .hero-subtitle {
-  margin-top: 44px;
+  margin-top: 10px;
   font-family: var(--font-serif);
-  font-size: 60px;
+  font-size: 55px;
   font-weight: 400;
   line-height: 1.14;
   color: var(--text-primary);
+  letter-spacing: 1px;
 }
 
 .hero-subtitle-accent {
@@ -440,7 +441,7 @@ button {
 .hero-description {
   margin-top: 16px;
   max-width: 640px;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1.6;
   color: #fff;
@@ -713,6 +714,35 @@ button {
   padding: 0;
 }
 
+.accordion-closed-thumb {
+  flex: 0 0 110px;
+  width: 110px;
+  height: 110px;
+  border: 3px solid #ffffff;
+  background-color: #ffffff;
+  overflow: hidden;
+  display: block;
+}
+
+.accordion-closed-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.accordion-closed-desc {
+  display: block;
+  margin-top: 8px;
+  max-width: 680px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+
 .accordion-indicator {
   width: 24px;
   height: 36px;
@@ -854,14 +884,11 @@ button {
 }
 
 .experience-loop-track {
-  position: absolute;
-  top: 0;
-  left: 58px;
-  right: 50px;
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  will-change: transform;
-  animation: experienceScrollUp 28s linear infinite;
+  padding: 24px 0;
 }
 
 .experience-loop-viewport:hover .experience-loop-track {
@@ -1299,4 +1326,160 @@ button {
 
 [data-animate="fadeInUp"].animate__animated {
   opacity: 1;
+}
+
+/* ==================== CONTACT MODAL ==================== */
+.contact-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.contact-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.contact-modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 36px 32px 32px;
+  color: var(--text-primary);
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.contact-modal-backdrop.is-open .contact-modal-panel {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.contact-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.contact-modal-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--little-color);
+  margin-bottom: 8px;
+}
+
+.contact-modal-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.contact-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-modal-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.contact-modal-input,
+.contact-modal-textarea {
+  width: 100%;
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.contact-modal-input:focus,
+.contact-modal-textarea:focus {
+  border-color: var(--little-color);
+}
+
+.contact-modal-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-modal-submit {
+  margin-top: 6px;
+  width: 100%;
+  background-color: var(--little-color);
+  color: var(--theme-color);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: 2px;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.contact-modal-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.contact-modal-success {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.contact-modal-success-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
 }

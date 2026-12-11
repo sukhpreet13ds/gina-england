@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
+import { openContactModal } from "./ContactModal";
 
 const NAV_LINKS = [
   { label: "Sessions", href: "#sessions" },
@@ -130,8 +131,15 @@ export default function Navbar() {
           </nav>
 
           <div className="navbar-actions">
-            <Link href="#contact" className="navbar-cta">
-              <span>CONTACT US</span>
+            <Link
+              href="#contact"
+              className="navbar-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                openContactModal();
+              }}
+            >
+              <span>CONTACT</span>
               <FiArrowUpRight className="navbar-cta-icon" aria-hidden="true" />
             </Link>
 
@@ -208,9 +216,13 @@ export default function Navbar() {
             <Link
               href="#contact"
               className="mobile-menu-cta"
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                setMenuOpen(false);
+                openContactModal();
+              }}
             >
-              <span>CONTACT US</span>
+              <span>CONTACT</span>
               <FiArrowUpRight size={24} aria-hidden="true" />
             </Link>
           </nav>

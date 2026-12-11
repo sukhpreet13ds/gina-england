@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiMinus, FiPlus } from "react-icons/fi";
+import { openContactModal } from "./ContactModal";
 
 /**
  * Easy-to-update image imports/paths for each session type.
@@ -34,7 +35,7 @@ const SESSIONS_DATA = [
     subtitle: "(One Great Headshot)",
     subtitleInline: true,
     description:
-      "A focused studio session for anyone looking for a fresh, professional headshot. One outfit shot on a gray background, and your choice of one final edited image. This session keeps the process simple while making sure you look your best.",
+      "A focused studio session for anyone looking for a fresh, professional headshot. One outfit shot on a solid background, and your choice of one final edited image. This session keeps the process simple while making sure you look your best.",
     ctaLabel: "STARTING AT $135",
     ctaHref: "#contact",
     images: SESSION_IMAGES.classic,
@@ -56,7 +57,7 @@ const SESSIONS_DATA = [
     subtitle: "(Professional Headshots for Small and Large Groups)",
     subtitleInline: false,
     description:
-      "Professional headshots for businesses, teams, and organizations to ensure a consistent look across your company. Small group sessions in studio. Large group and high volume sessions on site at your chosen location.",
+      "Professional headshots for businesses, teams, and organizations to ensure a consistent look across your company. Small group sessions are offered in studio only. Large group and high volume sessions may be scheduled on site or in studio. These sessions are custom designed based upon client needs and studio options. Ask Gina for details.",
     ctaLabel: "CONTACT FOR PRICING",
     ctaHref: "#contact",
     images: SESSION_IMAGES.team,
@@ -127,6 +128,18 @@ export default function SessionsAccordion() {
                       ) : null}
                     </span>
 
+                    {!isOpen && session.images[0] && (
+                      <span className="accordion-closed-thumb">
+                        <Image
+                          src={session.images[0].src}
+                          alt={session.images[0].alt}
+                          width={session.images[0].width}
+                          height={session.images[0].height}
+                          className="accordion-closed-thumb-img"
+                        />
+                      </span>
+                    )}
+
                     <span className="accordion-title-group">
                       <span className="accordion-title">{session.title}</span>
                       {session.subtitleInline ? (
@@ -136,10 +149,20 @@ export default function SessionsAccordion() {
                           {session.subtitle}
                         </span>
                       )}
+                      {!isOpen && (
+                        <span className="accordion-closed-desc">{session.description}</span>
+                      )}
                     </span>
                   </button>
 
-                  <Link href={session.ctaHref} className="accordion-cta">
+                  <Link
+                    href={session.ctaHref}
+                    className="accordion-cta"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openContactModal(session.title);
+                    }}
+                  >
                     {session.ctaLabel}
                   </Link>
                 </div>

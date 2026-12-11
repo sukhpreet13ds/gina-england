@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { openContactModal } from "./ContactModal";
 
 function spring(s, target, k = 0.07, d = 0.68) {
   s.vel += (target - s.pos) * k;
@@ -85,7 +86,14 @@ export default function HeroSection() {
             is up-to-date, highlights your personality, and is unmistakably YOU.
           </p>
 
-          <Link href="#contact" className="hero-cta">
+          <Link
+            href="#contact"
+            className="hero-cta"
+            onClick={(e) => {
+              e.preventDefault();
+              openContactModal("Pricing & Session Inquiry");
+            }}
+          >
             CONTACT FOR PRICING
           </Link>
         </div>
@@ -106,7 +114,7 @@ export default function HeroSection() {
             </div>
 
             <span className="hero-image-vertical-text" aria-hidden="true">
-              HEADSHOTS WITH PRESENCE &bull; SINCE 2013
+              HEADSHOTS WITH PRESENCE &bull; SINCE 2012
             </span>
           </div>
         </div>

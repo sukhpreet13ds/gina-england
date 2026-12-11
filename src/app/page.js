@@ -7,11 +7,13 @@ import MeetPhotographer from "./components/MeetPhotographer";
 import CtaTestimonials from "./components/CtaTestimonials";
 import Footer from "./components/Footer";
 import ScrollRevealInit from "./components/ScrollRevealInit";
+import ContactModal from "./components/ContactModal";
 
 export default function Home() {
   return (
     <>
       <ScrollRevealInit />
+      <ContactModal />
       <Navbar />
       <main>
         <HeroSection />

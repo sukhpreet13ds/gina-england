@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { FaQuoteRight } from "react-icons/fa";
+import { openContactModal } from "./ContactModal";
 
 const TESTIMONIALS = [
   {
@@ -51,7 +54,15 @@ export default function CtaTestimonials() {
           <p className="cta-subtext" data-animate="fadeInUp">
             Gina will help make the experience easy from start to finish.
           </p>
-          <Link href="#choose-session" className="cta-button" data-animate="fadeInUp">
+          <Link
+            href="#choose-session"
+            className="cta-button"
+            data-animate="fadeInUp"
+            onClick={(e) => {
+              e.preventDefault();
+              openContactModal("Plan Your Session");
+            }}
+          >
             CONTACT GINA TO PLAN YOUR SESSION
           </Link>
         </div>

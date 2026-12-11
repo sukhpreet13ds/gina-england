@@ -197,10 +197,10 @@ export default function MarqueeGallery() {
             <br />
             before you do.
           </h2>
-          <p className="gallery-description" data-animate="fadeInUp">
+          {/* <p className="gallery-description" data-animate="fadeInUp">
             Whether you are stepping into a new role, refreshing your brand, or bringing a whole
             team into focus, your image should feel capable, current, and unmistakably you.
-          </p>
+          </p> */}
         </div>
       </div>
 

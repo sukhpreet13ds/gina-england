@@ -19,8 +19,7 @@ export default function MeetPhotographer() {
         <div className="meet-quote-col" data-animate="fadeInUp">
           <RiDoubleQuotesR className="meet-quote-icon" aria-hidden="true" />
           <blockquote className="meet-quote-text">
-            My goal is to help you feel confident during your session and proud of the image you
-            share with the world.
+            I’m here to take the pressure off, and give you a photo you’re excited to show off
           </blockquote>
           <p className="meet-quote-author">&mdash; GINA ENGLAND, PHOTOGRAPHER</p>
         </div>
@@ -33,9 +32,9 @@ export default function MeetPhotographer() {
             in front of the camera.
           </p>
           <p className="meet-bio-text">
-            Located just minutes from Downtown Ocala Square, the studio offers a welcoming,
+            Located just minutes from Downtown Ocala, the studio offers a welcoming,
             comfortable space where you can feel confident and capture a professional headshot
-            that feels like you.
+            that’s real, modern, and true to who you are.
           </p>
         </div>
       </div>

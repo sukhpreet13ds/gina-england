@@ -312,6 +312,12 @@
         padding-top: 0;
     }
 
+    .accordion-closed-thumb {
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
+    }
+
     .accordion-images-scroll {
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -353,8 +359,9 @@
     .experience-loop-track {
         position: static;
         flex-direction: row;
-        width: max-content;
-        animation: experienceScrollLeft 26s linear infinite;
+        width: 100%;
+        justify-content: center;
+        padding: 12px 0;
     }
 
     .experience-loop-set {
@@ -590,6 +597,12 @@
         padding-left: 34px;
     }
 
+    .accordion-closed-thumb {
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
+    }
+
     .accordion-images-scroll {
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -635,8 +648,9 @@
     .experience-loop-track {
         position: static;
         flex-direction: row;
-        width: max-content;
-        animation: experienceScrollLeft 24s linear infinite;
+        width: 100%;
+        justify-content: center;
+        padding: 12px 0;
     }
 
     .experience-loop-set {
@@ -748,6 +762,18 @@
 
     .footer-logo-img {
         width: 170px;
+    }
+
+    .contact-modal-backdrop {
+        padding: 12px;
+    }
+
+    .contact-modal-panel {
+        padding: 28px 20px 24px;
+    }
+
+    .contact-modal-title {
+        font-size: 26px;
     }
 
     .hero-cta {

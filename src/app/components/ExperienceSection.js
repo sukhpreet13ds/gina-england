@@ -2,13 +2,8 @@ import Image from "next/image";
 
 const EXPERIENCE_SHOTS = [
   { src: "/assets/shot2.webp", alt: "Headshot experience 1", width: 1000, height: 666, tilt: "-11deg", shift: "-20px" },
-  { src: "/assets/shot4.webp", alt: "Headshot experience 2", width: 1000, height: 666, tilt: "7deg", shift: "24px" },
-  { src: "/assets/shot5.webp", alt: "Headshot experience 3", width: 1500, height: 998, tilt: "-9deg", shift: "-18px" },
-  { src: "/assets/shot7.png", alt: "Headshot experience 4", width: 1235, height: 896, tilt: "8deg", shift: "22px" },
-  { src: "/assets/shot8.png", alt: "Headshot experience 5", width: 1173, height: 797, tilt: "-10deg", shift: "-20px" },
-  { src: "/assets/shot10.png", alt: "Headshot experience 6", width: 852, height: 578, tilt: "6deg", shift: "20px" },
-  { src: "/assets/shot11.png", alt: "Headshot experience 7", width: 1097, height: 754, tilt: "-11deg", shift: "-18px" },
-  { src: "/assets/shot13.webp", alt: "Headshot experience 8", width: 1500, height: 998, tilt: "7deg", shift: "22px" },
+  { src: "/assets/shot5.webp", alt: "Headshot experience 2", width: 1500, height: 998, tilt: "7deg", shift: "24px" },
+  { src: "/assets/shot7.png", alt: "Headshot experience 3", width: 1235, height: 896, tilt: "-9deg", shift: "-18px" },
 ];
 
 const EXPERIENCE_STEPS = [
@@ -33,33 +28,29 @@ const EXPERIENCE_STEPS = [
 ];
 
 export default function ExperienceSection() {
-  const renderCards = (prefix) =>
-    EXPERIENCE_SHOTS.map((shot, index) => (
-      <div
-        key={`${prefix}-${index}`}
-        className="experience-card"
-        style={{ "--card-tilt": shot.tilt, "--card-shift": shot.shift }}
-      >
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          className="experience-card-img"
-          sizes="(max-width: 576px) 190px, (max-width: 991px) 220px, 340px"
-        />
-      </div>
-    ));
-
   return (
     <section className="experience-section" id="about">
       <div className="experience-container">
         <div className="experience-left" aria-label="Session photography showcase">
           <div className="experience-loop-viewport">
             <div className="experience-loop-track">
-              <div className="experience-loop-set">{renderCards("exp-a")}</div>
-              <div className="experience-loop-set" aria-hidden="true">
-                {renderCards("exp-b")}
+              <div className="experience-loop-set">
+                {EXPERIENCE_SHOTS.map((shot, index) => (
+                  <div
+                    key={index}
+                    className="experience-card"
+                    style={{ "--card-tilt": shot.tilt, "--card-shift": shot.shift }}
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      className="experience-card-img"
+                      sizes="(max-width: 576px) 190px, (max-width: 991px) 220px, 340px"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
