@@ -74,7 +74,7 @@ export default function CtaTestimonials() {
 
               <div className="testimonial-footer">
                 <div className="testimonial-author">
-                  <div className="testimonial-avatar-wrap">
+                  {/* <div className="testimonial-avatar-wrap">
                     <Image
                       src={item.avatar}
                       alt={item.name}
@@ -82,7 +82,7 @@ export default function CtaTestimonials() {
                       height={item.avatarHeight}
                       className="testimonial-avatar"
                     />
-                  </div>
+                  </div> */}
                   <div>
                     <h3 className="testimonial-name">{item.name}</h3>
                     <p className="testimonial-role">{item.role}</p>
