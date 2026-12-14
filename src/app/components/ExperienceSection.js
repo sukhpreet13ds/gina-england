@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 const EXPERIENCE_SHOTS = [
-  { src: "/assets/shot2.webp", alt: "Headshot experience 1", width: 1000, height: 666, tilt: "-11deg", shift: "-20px" },
+  { src: "/assets/pic45.webp", alt: "Headshot experience 1", width: 1000, height: 666, tilt: "-11deg", shift: "-20px" },
   { src: "/assets/shot5.webp", alt: "Headshot experience 2", width: 1500, height: 998, tilt: "7deg", shift: "24px" },
-  { src: "/assets/shot7.png", alt: "Headshot experience 3", width: 1235, height: 896, tilt: "-9deg", shift: "-18px" },
+  { src: "/assets/pic8.webp", alt: "Headshot experience 3", width: 1235, height: 896, tilt: "-9deg", shift: "-18px" },
 ];
 
 const EXPERIENCE_STEPS = [

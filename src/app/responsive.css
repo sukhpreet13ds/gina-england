@@ -495,14 +495,14 @@
     }
 
     .hero-image-badge {
-        left: 12px;
-        bottom: 12px;
+        left: 1px;
+        bottom: 1px;
         font-size: 9px;
         padding: 6px 10px;
     }
 
     .hero-image-vertical-text {
-        right: 8px;
+        right: 0px;
         bottom: 12px;
         font-size: 8px;
     }

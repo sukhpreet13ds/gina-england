@@ -9,73 +9,138 @@ import Image from "next/image";
  * with zero cropping.
  */
 const GALLERY_COLUMNS = [
-  {
-    id: "col-1",
-    type: "tall",
-    items: [
-      { src: "/assets/shot1.webp", alt: "Studio headshot portrait 1", width: 500, height: 751 },
-    ],
-  },
+  { id: "col-1", type: "tall", items: [{ src: "/assets/pic2.webp", alt: "Studio headshot portrait 2", width: 2832, height: 4256 }] },
   {
     id: "col-2",
     type: "stack",
     items: [
-      { src: "/assets/shot2.webp", alt: "Studio headshot portrait 2", width: 1000, height: 666 },
-      { src: "/assets/shot4.webp", alt: "Studio headshot portrait 4", width: 1000, height: 666 },
+      { src: "/assets/pic1.webp", alt: "Studio headshot portrait 1", width: 4896, height: 3268 },
+      { src: "/assets/pic3.webp", alt: "Studio headshot portrait 3", width: 4896, height: 3268 },
     ],
   },
-  {
-    id: "col-3",
-    type: "tall",
-    items: [
-      { src: "/assets/shot3.webp", alt: "Studio headshot portrait 3", width: 500, height: 751 },
-    ],
-  },
+  { id: "col-3", type: "tall", items: [{ src: "/assets/pic5.webp", alt: "Studio headshot portrait 5", width: 2700, height: 4058 }] },
   {
     id: "col-4",
     type: "stack",
     items: [
-      { src: "/assets/shot5.webp", alt: "Studio headshot portrait 5", width: 1500, height: 998 },
-      { src: "/assets/shot6.webp", alt: "Studio headshot portrait 6", width: 1000, height: 666 },
+      { src: "/assets/pic4.webp", alt: "Studio headshot portrait 4", width: 4899, height: 3266 },
+      { src: "/assets/pic6.webp", alt: "Studio headshot portrait 6", width: 1800, height: 1202 },
     ],
   },
-  {
-    id: "col-5",
-    type: "tall",
-    items: [
-      { src: "/assets/shot9.png", alt: "Studio headshot portrait 9", width: 741, height: 1155 },
-    ],
-  },
+  { id: "col-5", type: "tall", items: [{ src: "/assets/pic7.webp", alt: "Studio headshot portrait 7", width: 3244, height: 4861 }] },
   {
     id: "col-6",
     type: "stack",
     items: [
-      { src: "/assets/shot7.png", alt: "Studio headshot portrait 7", width: 1235, height: 896 },
-      { src: "/assets/shot8.png", alt: "Studio headshot portrait 8", width: 1173, height: 797 },
+      { src: "/assets/pic8.webp", alt: "Studio headshot portrait 8", width: 4897, height: 3268 },
+      { src: "/assets/pic9.webp", alt: "Studio headshot portrait 9", width: 4852, height: 3236 },
     ],
   },
-  {
-    id: "col-7",
-    type: "tall",
-    items: [
-      { src: "/assets/shot12.png", alt: "Studio headshot portrait 12", width: 500, height: 840 },
-    ],
-  },
+  { id: "col-7", type: "tall", items: [{ src: "/assets/pic12.webp", alt: "Studio headshot portrait 12", width: 2832, height: 4256 }] },
   {
     id: "col-8",
     type: "stack",
     items: [
-      { src: "/assets/shot10.png", alt: "Studio headshot portrait 10", width: 852, height: 578 },
-      { src: "/assets/shot11.png", alt: "Studio headshot portrait 11", width: 1097, height: 754 },
+      { src: "/assets/pic10.webp", alt: "Studio headshot portrait 10", width: 4895, height: 3268 },
+      { src: "/assets/pic11.webp", alt: "Studio headshot portrait 11", width: 900, height: 601 },
     ],
   },
+  { id: "col-9", type: "tall", items: [{ src: "/assets/pic16.webp", alt: "Studio headshot portrait 16", width: 3169, height: 4747 }] },
   {
-    id: "col-9",
-    type: "wide",
+    id: "col-10",
+    type: "stack",
     items: [
-      { src: "/assets/shot13.webp", alt: "Studio headshot portrait 13", width: 1500, height: 998 },
+      { src: "/assets/pic13.webp", alt: "Studio headshot portrait 13", width: 4895, height: 3268 },
+      { src: "/assets/pic14.webp", alt: "Studio headshot portrait 14", width: 1800, height: 1202 },
     ],
   },
+  { id: "col-11", type: "tall", items: [{ src: "/assets/pic17.webp", alt: "Studio headshot portrait 17", width: 1985, height: 2982 }] },
+  {
+    id: "col-12",
+    type: "stack",
+    items: [
+      { src: "/assets/pic15.webp", alt: "Studio headshot portrait 15", width: 4895, height: 3269 },
+      { src: "/assets/pic19.webp", alt: "Studio headshot portrait 19", width: 4896, height: 3268 },
+    ],
+  },
+  { id: "col-13", type: "tall", items: [{ src: "/assets/pic18.webp", alt: "Studio headshot portrait 18", width: 2662, height: 4001 }] },
+  {
+    id: "col-14",
+    type: "stack",
+    items: [
+      { src: "/assets/pic21.webp", alt: "Studio headshot portrait 21", width: 900, height: 601 },
+      { src: "/assets/pic22.webp", alt: "Studio headshot portrait 22", width: 4895, height: 3268 },
+    ],
+  },
+  { id: "col-15", type: "tall", items: [{ src: "/assets/pic20.webp", alt: "Studio headshot portrait 20", width: 2832, height: 4256 }] },
+  {
+    id: "col-16",
+    type: "stack",
+    items: [
+      { src: "/assets/pic23.webp", alt: "Studio headshot portrait 23", width: 4899, height: 3266 },
+      { src: "/assets/pic25.webp", alt: "Studio headshot portrait 25", width: 4896, height: 3268 },
+    ],
+  },
+  { id: "col-17", type: "tall", items: [{ src: "/assets/pic24.webp", alt: "Studio headshot portrait 24", width: 3268, height: 4896 }] },
+  {
+    id: "col-18",
+    type: "stack",
+    items: [
+      { src: "/assets/pic29.webp", alt: "Studio headshot portrait 29", width: 4588, height: 3062 },
+      { src: "/assets/pic31.webp", alt: "Studio headshot portrait 31", width: 4896, height: 3268 },
+    ],
+  },
+  { id: "col-19", type: "tall", items: [{ src: "/assets/pic26.webp", alt: "Studio headshot portrait 26", width: 3269, height: 4895 }] },
+  {
+    id: "col-20",
+    type: "stack",
+    items: [
+      { src: "/assets/pic32.webp", alt: "Studio headshot portrait 32", width: 4896, height: 3268 },
+      { src: "/assets/pic33.webp", alt: "Studio headshot portrait 33", width: 4899, height: 3266 },
+    ],
+  },
+  { id: "col-21", type: "tall", items: [{ src: "/assets/pic27.webp", alt: "Studio headshot portrait 27", width: 2226, height: 3345 }] },
+  {
+    id: "col-22",
+    type: "stack",
+    items: [
+      { src: "/assets/pic35.webp", alt: "Studio headshot portrait 35", width: 4896, height: 3268 },
+      { src: "/assets/pic37.webp", alt: "Studio headshot portrait 37", width: 4896, height: 3268 },
+    ],
+  },
+  { id: "col-23", type: "tall", items: [{ src: "/assets/pic28.webp", alt: "Studio headshot portrait 28", width: 3036, height: 4548 }] },
+  {
+    id: "col-24",
+    type: "stack",
+    items: [
+      { src: "/assets/pic41.webp", alt: "Studio headshot portrait 41", width: 4899, height: 3266 },
+      { src: "/assets/pic43.webp", alt: "Studio headshot portrait 43", width: 4899, height: 3266 },
+    ],
+  },
+  { id: "col-25", type: "tall", items: [{ src: "/assets/pic30.webp", alt: "Studio headshot portrait 30", width: 3004, height: 4473 }] },
+  {
+    id: "col-26",
+    type: "stack",
+    items: [
+      { src: "/assets/pic44.webp", alt: "Studio headshot portrait 44", width: 576, height: 416 },
+      { src: "/assets/pic45.webp", alt: "Studio headshot portrait 45", width: 4896, height: 3268 },
+    ],
+  },
+  { id: "col-27", type: "tall", items: [{ src: "/assets/pic34.webp", alt: "Studio headshot portrait 34", width: 3268, height: 4896 }] },
+  {
+    id: "col-28",
+    type: "stack",
+    items: [
+      { src: "/assets/pic46.webp", alt: "Studio headshot portrait 46", width: 4812, height: 3212 },
+      { src: "/assets/pic48.webp", alt: "Studio headshot portrait 48", width: 4899, height: 3266 },
+    ],
+  },
+  { id: "col-29", type: "tall", items: [{ src: "/assets/pic36.webp", alt: "Studio headshot portrait 36", width: 2373, height: 3566 }] },
+  { id: "col-30", type: "tall", items: [{ src: "/assets/pic38.webp", alt: "Studio headshot portrait 38", width: 2430, height: 3652 }] },
+  { id: "col-31", type: "tall", items: [{ src: "/assets/pic39.webp", alt: "Studio headshot portrait 39", width: 3269, height: 4895 }] },
+  { id: "col-32", type: "tall", items: [{ src: "/assets/pic40.webp", alt: "Studio headshot portrait 40", width: 3268, height: 4896 }] },
+  { id: "col-33", type: "tall", items: [{ src: "/assets/pic42.webp", alt: "Studio headshot portrait 42", width: 3268, height: 4896 }] },
+  { id: "col-34", type: "tall", items: [{ src: "/assets/pic47.webp", alt: "Studio headshot portrait 47", width: 3269, height: 4895 }] },
 ];
 
 const AUTO_SPEED_PX_PER_SEC = 52;

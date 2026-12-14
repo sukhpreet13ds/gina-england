@@ -101,7 +101,7 @@ export default function HeroSection() {
         <div className="hero-right">
           <div className="hero-image-wrapper">
             <Image
-              src="/assets/heroGinaRight.png"
+              src="/assets/heroGinaRight.webp"
               alt="Gina England professional headshot portrait"
               width={1029}
               height={685}

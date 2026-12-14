@@ -6,25 +6,24 @@ import Link from "next/link";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import { openContactModal } from "./ContactModal";
 
-/**
- * Easy-to-update image imports/paths for each session type.
- * Replace any entry below with its final image path when ready.
- */
 const SESSION_IMAGES = {
   classic: [
-    { src: "/assets/shot1.webp", alt: "The Classic headshot example 1", width: 500, height: 751 },
-    { src: "/assets/shot13.webp", alt: "The Classic headshot example 2", width: 1500, height: 998 },
-    { src: "/assets/shot3.webp", alt: "The Classic headshot example 3", width: 500, height: 751 },
+    { src: "/assets/classA.webp", alt: "The Classic headshot thumbnail", width: 500, height: 751 },
+    { src: "/assets/classB.webp", alt: "The Classic headshot example 1", width: 1500, height: 998 },
+    { src: "/assets/classC.webp", alt: "The Classic headshot example 2", width: 500, height: 751 },
+    { src: "/assets/classD.webp", alt: "The Classic headshot example 3", width: 1000, height: 666 },
   ],
   signature: [
-    { src: "/assets/shot4.webp", alt: "The Signature headshot example 1", width: 1000, height: 666 },
-    { src: "/assets/shot5.webp", alt: "The Signature headshot example 2", width: 1500, height: 998 },
-    { src: "/assets/shot6.webp", alt: "The Signature headshot example 3", width: 1000, height: 666 },
+    { src: "/assets/signA.webp", alt: "The Signature headshot thumbnail", width: 1000, height: 666 },
+    { src: "/assets/signB.webp", alt: "The Signature headshot example 1", width: 1500, height: 998 },
+    { src: "/assets/signC.webp", alt: "The Signature headshot example 2", width: 1000, height: 666 },
+    { src: "/assets/signD.webp", alt: "The Signature headshot example 3", width: 1235, height: 896 },
   ],
   team: [
-    { src: "/assets/shot7.png", alt: "Team & Corporate headshot example 1", width: 1235, height: 896 },
-    { src: "/assets/shot8.png", alt: "Team & Corporate headshot example 2", width: 1173, height: 797 },
-    { src: "/assets/shot9.png", alt: "Team & Corporate headshot example 3", width: 741, height: 1155 },
+    { src: "/assets/accA.webp", alt: "Team & Corporate headshot thumbnail", width: 1235, height: 896 },
+    { src: "/assets/accA2.webp", alt: "Team & Corporate headshot example 1", width: 1173, height: 797 },
+    { src: "/assets/accA3.webp", alt: "Team & Corporate headshot example 2", width: 741, height: 1155 },
+    { src: "/assets/accA4.webp", alt: "Team & Corporate headshot example 3", width: 1000, height: 666 },
   ],
 };
 
@@ -176,7 +175,7 @@ export default function SessionsAccordion() {
                       <p className="accordion-description">{session.description}</p>
 
                       <div className="accordion-images-scroll">
-                        {session.images.map((img, idx) => (
+                        {session.images.slice(1).map((img, idx) => (
                           <div key={`${session.id}-img-${idx}`} className="accordion-image-frame">
                             <Image
                               src={img.src}
