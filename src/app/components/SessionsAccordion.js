@@ -124,13 +124,11 @@ export default function SessionsAccordion({ content = DEFAULT_SITE_CONTENT.sessi
                     aria-controls={`session-panel-${session.id}`}
                   >
                     <span className="accordion-indicator" aria-hidden="true">
-                      {isTouched ? (
-                        isOpen ? (
-                          <FiMinus className="accordion-icon-minus" />
-                        ) : (
-                          <FiPlus className="accordion-icon-plus" />
-                        )
-                      ) : null}
+                      {isOpen ? (
+                        <FiMinus className="accordion-icon-minus" />
+                      ) : (
+                        <FiPlus className="accordion-icon-plus" />
+                      )}
                     </span>
 
                     {!isOpen && session.images[0] && (
