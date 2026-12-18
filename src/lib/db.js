@@ -1,4 +1,5 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
@@ -8,7 +9,9 @@ let pool = null;
 let initialized = false;
 let useLocalFallback = false;
 
-const LOCAL_DB_PATH = path.join(process.cwd(), ".data", "db.json");
+const LOCAL_DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), "gina-england-db.json")
+  : path.join(process.cwd(), ".data", "db.json");
 
 function readLocalDb() {
   try {
