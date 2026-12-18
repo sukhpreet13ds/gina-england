@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUp } from "react-icons/fi";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
-export default function Footer() {
+export default function Footer({ content = DEFAULT_SITE_CONTENT.footer }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -13,9 +14,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-top-bar">
         <div className="footer-top-inner">
-          <span>OCALA, FLORIDA</span>
-          <span>IN STUDIO</span>
-          <span>BY APPOINTMENT</span>
+          <span>{content.leftText}</span>
+          <span>{content.centerText}</span>
+          <span>{content.rightText}</span>
         </div>
       </div>
 
@@ -32,7 +33,7 @@ export default function Footer() {
           </Link>
 
           <p className="footer-copyright">
-            COPYRIGHT &copy; 2026 GINA ENGLAND PHOTOGRAPHY
+            {content.copyright}
           </p>
 
           <button

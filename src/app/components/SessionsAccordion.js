@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import { openContactModal } from "./ContactModal";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
 const SESSION_IMAGES = {
   classic: [
@@ -63,11 +64,11 @@ const SESSIONS_DATA = [
   },
 ];
 
-export default function SessionsAccordion() {
+export default function SessionsAccordion({ content = DEFAULT_SITE_CONTENT.sessions }) {
   const [openItems, setOpenItems] = useState({
-    classic: true,
-    signature: true,
-    team: true,
+    classic: false,
+    signature: false,
+    team: false,
   });
   const [touchedItems, setTouchedItems] = useState({
     classic: false,
@@ -86,20 +87,25 @@ export default function SessionsAccordion() {
     }));
   };
 
+  const sessionsList = SESSIONS_DATA.map((session, idx) => {
+    const override = content.items?.[idx];
+    return override ? { ...session, ...override } : session;
+  });
+
   return (
-    <section className="sessions-section" id="choose-session">
+    <section className="sessions-section" id="sessions">
       <div className="sessions-container">
         <div className="sessions-header">
-          <span className="sessions-eyebrow" data-animate="fadeInUp">CHOOSE YOUR SESSION</span>
+          <span className="sessions-eyebrow" data-animate="fadeInUp">{content.eyebrow}</span>
           <h2 className="sessions-heading" data-animate="fadeInUp">
-            One focus.
+            {content.headingLine1}
             <br />
-            <span className="sessions-heading-muted">Three ways to work.</span>
+            <span className="sessions-heading-muted">{content.headingLine2}</span>
           </h2>
         </div>
 
         <div className="sessions-list">
-          {SESSIONS_DATA.map((session) => {
+          {sessionsList.map((session) => {
             const isOpen = Boolean(openItems[session.id]);
             const isTouched = Boolean(touchedItems[session.id]);
 
@@ -175,7 +181,7 @@ export default function SessionsAccordion() {
                       <p className="accordion-description">{session.description}</p>
 
                       <div className="accordion-images-scroll">
-                        {session.images.slice(1).map((img, idx) => (
+                        {session.images.map((img, idx) => (
                           <div key={`${session.id}-img-${idx}`} className="accordion-image-frame">
                             <Image
                               src={img.src}

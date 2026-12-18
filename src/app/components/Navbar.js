@@ -101,11 +101,35 @@ export default function Navbar() {
       document.body.style.overflow = "";
     }
 
-    return () => {
+    const handleNavClick = (e, href, closeMobile = false) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        window.history.replaceState(null, "", href);
+      }
+      if (closeMobile) setMenuOpen(false);
+    }
+  };
+
+  return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
+
+  const handleNavClick = (e, href, closeMobile = false) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        window.history.replaceState(null, "", href);
+      }
+      if (closeMobile) setMenuOpen(false);
+    }
+  };
 
   return (
     <>
@@ -124,7 +148,12 @@ export default function Navbar() {
 
           <nav className="navbar-links" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => (
-              <Link key={item.label} href={item.href} className="navbar-link">
+              <Link
+                key={item.label}
+                href={item.href}
+                className="navbar-link"
+                onClick={(e) => handleNavClick(e, item.href)}
+              >
                 {item.label}
               </Link>
             ))}
@@ -207,7 +236,7 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 className="mobile-menu-link"
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, item.href, true)}
               >
                 {item.label}
               </Link>

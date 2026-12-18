@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { openContactModal } from "./ContactModal";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
 function spring(s, target, k = 0.07, d = 0.68) {
   s.vel += (target - s.pos) * k;
@@ -12,7 +13,7 @@ function spring(s, target, k = 0.07, d = 0.68) {
   return Math.abs(s.vel) + Math.abs(target - s.pos) < 0.05;
 }
 
-export default function HeroSection() {
+export default function HeroSection({ content = DEFAULT_SITE_CONTENT.hero }) {
   const titleRef = useRef(null);
 
   useEffect(() => {
@@ -64,26 +65,25 @@ export default function HeroSection() {
     ));
 
   return (
-    <section className="hero-section" id="sessions">
+    <section className="hero-section">
       <div className="hero-container">
         <div className="hero-left">
           <h1 ref={titleRef} className="hero-title">
-            <span className="hero-title-line">{renderChars("Professional")}</span>
+            <span className="hero-title-line">{renderChars(content.titleLine1)}</span>
             <br />
-            <span className="hero-title-line">{renderChars("Headshots")}</span>
+            <span className="hero-title-line">{renderChars(content.titleLine2)}</span>
           </h1>
 
-          <p className="hero-location">OCALA, FLORIDA &bull; STUDIO &amp; ON-SITE</p>
+          <p className="hero-location">{content.location}</p>
 
           <h2 className="hero-subtitle" data-animate="fadeInUp">
-            Look like yourself.
+            {content.subtitleLine1}
             <br />
-            <span className="hero-subtitle-accent">At your best.</span>
+            <span className="hero-subtitle-accent">{content.subtitleAccent}</span>
           </h2>
 
           <p className="hero-description" data-animate="fadeInUp">
-            Whether you are stepping into a new role or refreshing your brand, a great headshot
-            is up-to-date, highlights your personality, and is unmistakably YOU.
+            {content.description}
           </p>
 
           <Link
@@ -94,28 +94,20 @@ export default function HeroSection() {
               openContactModal("Pricing & Session Inquiry");
             }}
           >
-            CONTACT FOR PRICING
+            {content.ctaLabel}
           </Link>
         </div>
 
         <div className="hero-right">
           <div className="hero-image-wrapper">
             <Image
-              src="/assets/heroGinaRight.webp"
+              src="/assets/heroGinaRightBG.webp"
               alt="Gina England professional headshot portrait"
               width={1029}
               height={685}
               priority
               className="hero-image"
             />
-
-            <div className="hero-image-badge">
-              CONFIDENT. APPROACHABLE. YOU.
-            </div>
-
-            <span className="hero-image-vertical-text" aria-hidden="true">
-              HEADSHOTS WITH PRESENCE &bull; SINCE 2012
-            </span>
           </div>
         </div>
       </div>

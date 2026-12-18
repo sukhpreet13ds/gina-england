@@ -12,6 +12,8 @@ export function openContactModal(subject = "") {
 export default function ContactModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -57,10 +59,28 @@ export default function ContactModal() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setSubmitting(true);
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to send message. Please try again.");
+      } else {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      }
+    } catch {
+      setErrorMsg("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -106,6 +126,9 @@ export default function ContactModal() {
           </div>
         ) : (
           <form className="contact-modal-form" onSubmit={handleSubmit}>
+            {errorMsg && (
+              <p style={{ color: "#fca5a5", fontSize: 13 }}>{errorMsg}</p>
+            )}
             <div className="contact-modal-field">
               <label htmlFor="contact-name" className="contact-modal-label">
                 Name *
@@ -170,8 +193,8 @@ export default function ContactModal() {
               />
             </div>
 
-            <button type="submit" className="contact-modal-submit">
-              SEND MESSAGE
+            <button type="submit" className="contact-modal-submit" disabled={submitting}>
+              {submitting ? "SENDING..." : "SEND MESSAGE"}
             </button>
           </form>
         )}

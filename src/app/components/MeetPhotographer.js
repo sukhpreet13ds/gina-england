@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { RiDoubleQuotesR } from "react-icons/ri";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
-export default function MeetPhotographer() {
+export default function MeetPhotographer({ content = DEFAULT_SITE_CONTENT.photographer }) {
   return (
-    <section className="meet-section" id="photographer">
+    <section className="meet-section" id="about">
       <div className="meet-container">
         <div className="meet-photo-col" data-animate="fadeInUp">
           <Image
@@ -19,23 +20,15 @@ export default function MeetPhotographer() {
         <div className="meet-quote-col" data-animate="fadeInUp">
           <RiDoubleQuotesR className="meet-quote-icon" aria-hidden="true" />
           <blockquote className="meet-quote-text">
-            I’m here to take the pressure off, and give you a photo you’re excited to show off
+            {content.quote}
           </blockquote>
-          <p className="meet-quote-author">&mdash; GINA ENGLAND, PHOTOGRAPHER</p>
+          <p className="meet-quote-author">{content.quoteAuthor}</p>
         </div>
 
         <div className="meet-bio-col" data-animate="fadeInUp">
-          <h2 className="meet-bio-heading">Meet your photographer</h2>
-          <p className="meet-bio-text">
-            I believe the best headshots happen when you feel seen&mdash;not staged. My approach
-            is calm, collaborative, and built around helping real people look relaxed and capable
-            in front of the camera.
-          </p>
-          <p className="meet-bio-text">
-            Located just minutes from Downtown Ocala, the studio offers a welcoming,
-            comfortable space where you can feel confident and capture a professional headshot
-            that’s real, modern, and true to who you are.
-          </p>
+          <h2 className="meet-bio-heading">{content.heading}</h2>
+          <p className="meet-bio-text">{content.bio1}</p>
+          <p className="meet-bio-text">{content.bio2}</p>
         </div>
       </div>
     </section>

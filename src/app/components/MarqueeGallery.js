@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
 /**
  * Shots 1-13 arranged into mixed-shape columns (single vertical portraits and
@@ -145,7 +146,7 @@ const GALLERY_COLUMNS = [
 
 const AUTO_SPEED_PX_PER_SEC = 52;
 
-export default function MarqueeGallery() {
+export default function MarqueeGallery({ content = DEFAULT_SITE_CONTENT.gallery }) {
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const firstSetRef = useRef(null);
@@ -258,9 +259,9 @@ export default function MarqueeGallery() {
         <div className="gallery-header-spacer" aria-hidden="true" />
         <div className="gallery-header-content">
           <h2 className="gallery-title" data-animate="fadeInUp">
-            Your headshot speaks
+            {content.titleLine1}
             <br />
-            before you do.
+            {content.titleLine2}
           </h2>
           {/* <p className="gallery-description" data-animate="fadeInUp">
             Whether you are stepping into a new role, refreshing your brand, or bringing a whole

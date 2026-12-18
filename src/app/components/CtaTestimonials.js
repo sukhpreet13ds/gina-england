@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaQuoteRight } from "react-icons/fa";
 import { openContactModal } from "./ContactModal";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
 const TESTIMONIALS = [
   {
@@ -38,21 +39,26 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function CtaTestimonials() {
+export default function CtaTestimonials({ content = DEFAULT_SITE_CONTENT.ctaTestimonials }) {
+  const testimonials = TESTIMONIALS.map((item, idx) => {
+    const override = content.testimonials?.[idx];
+    return override ? { ...item, ...override } : item;
+  });
+
   return (
     <section className="cta-testimonials-section" id="contact">
       <div className="cta-testimonials-overlay" aria-hidden="true" />
 
       <div className="cta-testimonials-container">
         <div className="cta-header">
-          <span className="cta-eyebrow" data-animate="fadeInUp">PUT YOUR BEST FACE FORWARD</span>
+          <span className="cta-eyebrow" data-animate="fadeInUp">{content.eyebrow}</span>
           <h2 className="cta-heading" data-animate="fadeInUp">
-            Ready to get in front
+            {content.headingLine1}
             <br />
-            of the camera?
+            {content.headingLine2}
           </h2>
           <p className="cta-subtext" data-animate="fadeInUp">
-            Gina will help make the experience easy from start to finish.
+            {content.subtext}
           </p>
           <Link
             href="#choose-session"
@@ -63,12 +69,12 @@ export default function CtaTestimonials() {
               openContactModal("Plan Your Session");
             }}
           >
-            CONTACT GINA TO PLAN YOUR SESSION
+            {content.buttonLabel}
           </Link>
         </div>
 
         <div className="testimonials-grid">
-          {TESTIMONIALS.map((item) => (
+          {testimonials.map((item) => (
             <article key={item.id} className="testimonial-card" data-animate="fadeInUp">
               <p className="testimonial-quote">{item.quote}</p>
 

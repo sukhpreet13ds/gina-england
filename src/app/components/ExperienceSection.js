@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DEFAULT_SITE_CONTENT } from "@/lib/defaultContent";
 
 const EXPERIENCE_SHOTS = [
   { src: "/assets/pic45.webp", alt: "Headshot experience 1", width: 1000, height: 666, tilt: "-11deg", shift: "-20px" },
@@ -27,9 +28,10 @@ const EXPERIENCE_STEPS = [
   },
 ];
 
-export default function ExperienceSection() {
+export default function ExperienceSection({ content = DEFAULT_SITE_CONTENT.experience }) {
+  const steps = content.steps || EXPERIENCE_STEPS;
   return (
-    <section className="experience-section" id="about">
+    <section className="experience-section">
       <div className="experience-container">
         <div className="experience-left" aria-label="Session photography showcase">
           <div className="experience-loop-viewport">
@@ -57,20 +59,20 @@ export default function ExperienceSection() {
         </div>
 
         <div className="experience-right">
-          <span className="experience-eyebrow" data-animate="fadeInUp">THE EXPERIENCE</span>
+          <span className="experience-eyebrow" data-animate="fadeInUp">{content.eyebrow}</span>
           <h2 className="experience-heading" data-animate="fadeInUp">
-            No modeling
+            {content.headingLine1}
             <br />
-            experience required.
+            {content.headingLine2}
           </h2>
           <p className="experience-intro" data-animate="fadeInUp">
-            You don&apos;t need to know what to do in front of the camera.
+            {content.introLine1}
             <br />
-            That&apos;s my job.
+            {content.introLine2}
           </p>
 
           <div className="experience-steps">
-            {EXPERIENCE_STEPS.map((step) => (
+            {steps.map((step) => (
               <div key={step.num} className="experience-step" data-animate="fadeInUp">
                 <span className="experience-step-num">{step.num}</span>
                 <div className="experience-step-content">
